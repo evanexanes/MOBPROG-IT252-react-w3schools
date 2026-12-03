@@ -10,6 +10,7 @@ Date           Description                      Programmer name
 ======================================================================
 11/05/2026     Initial Implementation           EPPE
 11/09/2026     Added header and comments        EPPE
+12/03/2026     Added modal-root and new title   EPPE
 ======================================================================
 -->
 <html lang="en">
@@ -17,11 +18,13 @@ Date           Description                      Programmer name
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-react-app</title>
+    <title>Evan Exanes | APC Portfolio</title>
   </head>
   <body>
     <!-- React renders the whole app inside this div. -->
     <div id="root"></div>
+    <!-- React portals (the project popup) render inside this div, outside #root. -->
+    <div id="modal-root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
