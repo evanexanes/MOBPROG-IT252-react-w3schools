@@ -10,16 +10,20 @@ Date           Description                      Programmer name
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 4 card code           EPPE
 12/03/2026     Restyled in APC blue and gold    EPPE
+12/03/2026     Featured card with build steps   EPPE
 ======================================================================
 */
 
 import React from 'react'
+import Icon from './Icon'
 
 // One project card. Props are destructured in the parameter list.
-const ProjectCard = ({ title, course, summary, techStack, isCompleted, onSelect }) => {
-  // CSS-in-JS: a style object. The colour and width depend on the status (ternary).
+const ProjectCard = ({ title, course, summary, techStack, isCompleted, buildSteps, onSelect }) => {
+  // CSS-in-JS: a style object. Colour, top rule and width depend on the status (ternary).
   const cardStyle = {
     border: '1px solid var(--border)',
+    borderTopWidth: '4px',
+    borderTopColor: isCompleted ? 'var(--rule)' : 'var(--apc-gold)',
     borderRadius: '8px',
     padding: '1.25rem',
     backgroundColor: isCompleted ? 'var(--surface)' : 'var(--surface-current)',
@@ -36,29 +40,44 @@ const ProjectCard = ({ title, course, summary, techStack, isCompleted, onSelect 
   }
 
   return (
-    <article style={cardStyle}>
+    <article style={cardStyle} className={isCompleted ? 'card' : 'card card-featured'}>
       <div className="card-body">
-        <div className="card-top">
-          <span className="card-course">{course}</span>
-          {statusBadge}
-        </div>
-        <h3>{title}</h3>
-        <p>{summary}</p>
-        <ul className="chips" aria-label="Tech stack">
-          {techStack.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
+        <div className="card-main">
+          <div className="card-top">
+            <span className="card-course">{course}</span>
+            {statusBadge}
+          </div>
+          <h3>{title}</h3>
+          <p>{summary}</p>
+          <ul className="chips" aria-label="Tech stack">
+            {techStack.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
 
-        {/* React event: tell the parent which card was clicked */}
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={() => onSelect(title)}
-          aria-label={`View details for ${title}`}
-        >
-          View details
-        </button>
+          {/* React event: tell the parent which card was clicked */}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => onSelect(title)}
+            aria-label={`View details for ${title}`}
+          >
+            View details
+            <Icon name="chevron" size={18} />
+          </button>
+        </div>
+
+        {/* Only the current project has build steps; the list is a real sequence */}
+        {buildSteps && (
+          <div className="card-steps">
+            <h4>How this site was built</h4>
+            <ol className="steps">
+              {buildSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </article>
   )

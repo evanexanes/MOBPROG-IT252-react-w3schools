@@ -10,6 +10,7 @@ Date           Description                      Programmer name
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 1 Sass styles         EPPE
 12/03/2026     Added theme colour tokens        EPPE
+12/03/2026     Added error and rule tokens      EPPE
 ======================================================================
 */
 
@@ -24,6 +25,7 @@ $mobile-breakpoint: 768px;
   --apc-blue: #{$apc-blue};
   --apc-gold: #{$apc-gold};
   --ink: #{$ink};
+  --on-blue-muted: #c5d5e8;
   --font-display: 'Newsreader Variable', Georgia, serif;
   --font-body: 'DM Sans Variable', system-ui, sans-serif;
 }
@@ -46,6 +48,8 @@ $themes: (
     btn-hover: #00264d,
     badge-done-bg: #e3ecf7,
     badge-done-fg: #003366,
+    rule: #003366,
+    error: #b3261e,
   ),
   dark: (
     bg: #0b1b2e,
@@ -63,6 +67,8 @@ $themes: (
     btn-hover: #ffc83a,
     badge-done-bg: #23405f,
     badge-done-fg: #d6e5f7,
+    rule: #f2a900,
+    error: #ffb4ab,
   ),
 );
 

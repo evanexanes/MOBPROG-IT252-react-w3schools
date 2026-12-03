@@ -10,6 +10,7 @@ Date           Description                      Programmer name
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added project list and cards     EPPE
 12/03/2026     Real summaries, empty message    EPPE
+12/03/2026     Added build steps data           EPPE
 ======================================================================
 */
 
@@ -23,7 +24,15 @@ export const projects = [
     course: 'MOBPROG',
     summary: 'This site, built one step at a time in Mobile Programming from the professor\'s React reference.',
     techStack: ['React', 'Sass', 'React Router'],
-    isCompleted: false
+    isCompleted: false,
+    // One entry per commit of the task, in the order it was built.
+    buildSteps: [
+      'Folder structure',
+      'Sass styling',
+      'ES6, class components and HOCs',
+      'Context, cards and portal',
+      'Router, form and hooks'
+    ]
   },
   {
     id: 2,

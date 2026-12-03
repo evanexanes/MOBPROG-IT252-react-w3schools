@@ -7,20 +7,28 @@ Date Compiled: 12/03/2026
 Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
+12/03/2026     Show the path and page links     EPPE
 ======================================================================
 */
 
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
-// Not-found page: says what happened and offers the way back.
+// Not-found page: names the address that failed and offers every page.
 const NotFound = () => {
+  const location = useLocation()
+
   return (
     <section className="section">
       <h2>Page not found</h2>
-      <p className="lead">There is no page at this address. It may have been typed wrongly.</p>
-      <p style={{ marginTop: '1.25rem' }}>
-        <Link to="/" className="btn btn-primary">Go to the home page</Link>
+      <p className="lead">
+        There is no page at <code className="path">{location.pathname}</code>. The address may
+        have been typed wrongly. These pages exist:
       </p>
+      <div className="cta-row nf-links">
+        <Link to="/" className="btn btn-primary">Home</Link>
+        <Link to="/projects" className="btn btn-secondary">Projects</Link>
+        <Link to="/contact" className="btn btn-secondary">Contact</Link>
+      </div>
     </section>
   )
 }

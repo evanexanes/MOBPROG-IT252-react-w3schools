@@ -18,6 +18,7 @@ Date           Description                      Programmer name
 12/03/2026     Steps 3-5 theme, cards, modal    EPPE
 12/03/2026     Steps 6-7 router, form, hooks    EPPE
 12/03/2026     Restyled in APC blue and gold    EPPE
+12/03/2026     Footer links, segmented filter   EPPE
 ======================================================================
 */
 
@@ -28,6 +29,8 @@ import Header from './components/Header'
 import LegacyBadge from './components/LegacyBadge'
 import ProjectCard from './components/ProjectCard'
 import Modal from './components/Modal'
+import ExternalLink from './components/ExternalLink'
+import { socialLinks } from './data/links'
 import withLogger from './hoc/withLogger'
 import Home from './pages/Home'
 import Projects, { projects } from './pages/Projects'
@@ -102,12 +105,14 @@ const PortfolioContent = () => {
           <Route path="/projects" element={
             <Projects list={filteredProjects} total={projects.length} onSelect={handleSelectProject} CardComponent={LoggedProjectCard}>
               <div className="filter-row">
-                <button type="button" className="btn btn-secondary" aria-pressed={filter === 'ALL'} onClick={() => handleFilterChange('ALL')}>
-                  All projects
-                </button>
-                <button type="button" className="btn btn-secondary" aria-pressed={filter === 'COMPLETED'} onClick={() => handleFilterChange('COMPLETED')}>
-                  Completed only
-                </button>
+                <div className="segmented" role="group" aria-label="Filter projects">
+                  <button type="button" className="btn btn-secondary" aria-pressed={filter === 'ALL'} onClick={() => handleFilterChange('ALL')}>
+                    All projects
+                  </button>
+                  <button type="button" className="btn btn-secondary" aria-pressed={filter === 'COMPLETED'} onClick={() => handleFilterChange('COMPLETED')}>
+                    Completed only
+                  </button>
+                </div>
                 {isPending && <span className="filter-count">Filtering...</span>}
               </div>
             </Projects>
@@ -124,8 +129,15 @@ const PortfolioContent = () => {
       </main>
 
       <footer className="site-footer">
-        Built with React for Mobile Programming (IT-252) at Asia Pacific College.{' '}
-        <a href="https://github.com/evanexanes/MOBPROG-IT252-react-w3schools">Source on GitHub</a>
+        <p>Built with React for Mobile Programming (IT-252) at Asia Pacific College.</p>
+        <ul className="footer-links">
+          {socialLinks.map((link) => (
+            <li key={link.label}><ExternalLink {...link} /></li>
+          ))}
+          <li>
+            <ExternalLink label="Source code" icon="code" href="https://github.com/evanexanes/MOBPROG-IT252-react-w3schools" />
+          </li>
+        </ul>
       </footer>
 
       {/* Portal popup; the project is null until a card is chosen */}
