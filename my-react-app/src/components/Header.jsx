@@ -8,10 +8,31 @@ Date Compiled: 12/03/2026
 Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
+12/03/2026     Added Step 7 nav and links       EPPE
 ======================================================================
 */
 
-// Placeholder for the folder structure (Step 0). The real code is added in a later step.
-const Header = () => null
+
+import { Link } from 'react-router-dom'
+import headerStyles from './Header.module.css'
+
+// Navigation bar. Router Links change the page without a full reload.
+const Header = ({ darkMode, onToggleTheme }) => {
+  const linkStyle = { color: 'white', marginRight: '15px' }
+
+  return (
+    <nav className={headerStyles.navbar}>
+      <h2>Evan Exanes | APC</h2>
+      <div>
+        <Link to="/" style={linkStyle}>Home</Link>
+        <Link to="/projects" style={linkStyle}>Projects</Link>
+        <Link to="/contact" style={linkStyle}>Contact</Link>
+        <button onClick={onToggleTheme}>
+          {darkMode ? '☀️ Light' : '🌙 Dark'}
+        </button>
+      </div>
+    </nav>
+  )
+}
 
 export default Header
