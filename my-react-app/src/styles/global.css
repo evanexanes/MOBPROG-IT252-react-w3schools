@@ -11,6 +11,7 @@ Date           Description                      Programmer name
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 1 global styles       EPPE
 12/03/2026     Restyled in APC blue and gold    EPPE
+12/03/2026     Page content focus, no outline   EPPE
 ======================================================================
 */
 
@@ -94,6 +95,11 @@ h3 {
   max-width: 1100px;
   margin: 0 auto;
   padding: 1rem clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+/* The page content is only a focus target after a menu link, not a control, so it draws no ring. */
+.container:focus {
+  outline: none;
 }
 
 /* Buttons: same size and shape everywhere, 44px high so a thumb can hit them. */

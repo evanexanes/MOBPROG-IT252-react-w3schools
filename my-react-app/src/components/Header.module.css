@@ -1,7 +1,7 @@
 /*
 Program name: Header.module.css
-Description: Scoped (CSS Modules) styles for the navigation bar: the name, the page links
-   with a marked current page and the theme button.
+Description: Scoped (CSS Modules) styles for the navigation bar: the desktop links and theme
+   icon, the Menu button, and the slide-in drawer with its theme switch.
 Author: Exanes, Evan Prens
 Date Compiled: 12/03/2026
 ======================================================================
@@ -10,16 +10,17 @@ Date           Description                      Programmer name
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 1 navbar styles       EPPE
 12/03/2026     Restyled in APC blue and gold    EPPE
+12/03/2026     Added menu drawer and switch     EPPE
 ======================================================================
 */
 
-/* Navigation bar: name on the left, links and the theme button on the right. */
+/* Navigation bar: name on the left, links and the theme icon on the right. */
 .navbar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: 60px;
   padding: 0.5rem clamp(1rem, 4vw, 2rem);
   background: var(--surface);
   color: var(--text);
@@ -35,7 +36,6 @@ Date           Description                      Programmer name
 
 .links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem;
 }
@@ -61,10 +61,234 @@ Date           Description                      Programmer name
   font-weight: 700;
 }
 
-/* Phones: the name and the theme button share the first row, the links get the second. */
-@media (max-width: 600px) {
-  .links {
-    order: 3;
-    width: 100%;
+/* Square 44px buttons: the theme icon (desktop) and the Menu button (tablet and phone). */
+.themeIcon,
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.themeIcon:hover,
+.menuButton:hover {
+  background: var(--hover-tint);
+}
+
+.menuButton {
+  display: none;
+  gap: 0.6rem;
+  padding: 0 0.85rem;
+}
+
+/* The three bars of the hamburger icon. */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bars span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+
+/* Tablet and phone: links and theme icon move into the drawer behind the Menu button. */
+@media (max-width: 1024px) {
+  .links,
+  .themeIcon {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+/* Dark area behind the drawer. */
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(5, 15, 28, 0.62);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0s 0.22s;
+}
+
+.shadeOpen {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.22s ease;
+}
+
+/* Drawer: slides in from the right, always in APC blue so the theme does not change it. */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(86vw, 360px);
+  padding: 1rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  background: var(--apc-blue);
+  color: #ffffff;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.24s ease, visibility 0s 0.24s;
+}
+
+.drawerOpen {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.24s ease;
+}
+
+.drawer :focus-visible {
+  outline-color: var(--apc-gold);
+}
+
+/* On desktop width the drawer and its shade do not exist. */
+@media (min-width: 1025px) {
+  .shade,
+  .drawer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shade,
+  .drawer {
+    transition: none;
+  }
+}
+
+.drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.drawerBrand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Drawer links: large 52px rows. */
+.drawerLink {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.drawerLink:hover {
+  color: var(--apc-gold);
+  text-decoration: underline;
+}
+
+/* The current page: gold, bold and a gold edge, so it is not marked by colour alone. */
+.drawerActive {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--apc-gold);
+  color: var(--apc-gold);
+  font-weight: 700;
+}
+
+/* Theme row at the bottom of the drawer. */
+.drawerTheme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 0.9rem 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border: 1px solid #b9cce3;
+  border-radius: 13px;
+  background: #00264d;
+}
+
+/* The round knob of the switch. */
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f3f6fa;
+  transition: transform 0.15s ease;
+}
+
+.drawerTheme[aria-pressed='true'] .switch {
+  border-color: var(--apc-gold);
+  background: var(--apc-gold);
+}
+
+.drawerTheme[aria-pressed='true'] .switch::after {
+  transform: translateX(20px);
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch::after {
+    transition: none;
   }
 }
