@@ -9,12 +9,12 @@ Date           Description                      Programmer name
 ======================================================================
 11/05/2026     Initial Implementation           EPPE
 11/09/2026     Added header and comments        EPPE
+12/03/2026     Removed template index.css       EPPE
 ======================================================================
 */
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css' // global styles from the Vite template
 import App from './App.jsx'
 
 // Find the #root div in index.html and render the app inside it.

@@ -8,7 +8,36 @@ Date Compiled: 12/03/2026
 Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
+12/03/2026     Added Step 1 global styles       EPPE
 ======================================================================
 */
 
-/* Placeholder for the folder structure (Step 0). Styles are added in Step 1. */
+
+/* Reset: no default margins, and padding counts inside an element's width. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Centred page column with a maximum width. */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Mobile-first responsive grid: one column on phones. */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Tablet and desktop: two columns. */
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

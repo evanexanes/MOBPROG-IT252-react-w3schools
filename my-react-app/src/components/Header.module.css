@@ -7,7 +7,25 @@ Date Compiled: 12/03/2026
 Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
+12/03/2026     Added Step 1 navbar styles       EPPE
 ======================================================================
 */
 
-/* Placeholder for the folder structure (Step 0). Styles are added in Step 1. */
+
+/* Navigation bar: name on the left, links and buttons on the right. */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1a1a1a;
+  color: white;
+}
+
+/* Phones: stack the name above the links. */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
