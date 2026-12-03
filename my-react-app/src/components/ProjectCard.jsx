@@ -1,7 +1,7 @@
 /*
 Program name: ProjectCard.jsx
-Description: One card for one school project: title, subject, tech stack and status. Gets
-   its data through props.
+Description: One card for one school project: title, subject, summary, tech stack and
+   status. Gets its data through props.
 Author: Exanes, Evan Prens
 Date Compiled: 12/03/2026
 ======================================================================
@@ -9,42 +9,58 @@ Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 4 card code           EPPE
+12/03/2026     Restyled in APC blue and gold    EPPE
 ======================================================================
 */
-
 
 import React from 'react'
 
 // One project card. Props are destructured in the parameter list.
-const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
-  // CSS-in-JS: a style object; the background depends on the status (ternary).
+const ProjectCard = ({ title, course, summary, techStack, isCompleted, onSelect }) => {
+  // CSS-in-JS: a style object. The colour and width depend on the status (ternary).
   const cardStyle = {
-    border: '1px solid #ddd',
+    border: '1px solid var(--border)',
     borderRadius: '8px',
-    padding: '1.2rem',
-    backgroundColor: isCompleted ? '#ffffff' : '#fff8e7',
-    color: '#121212', // keeps the card readable when the page is in dark mode
-    boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
+    padding: '1.25rem',
+    backgroundColor: isCompleted ? 'var(--surface)' : 'var(--surface-current)',
+    color: 'var(--text)',
+    gridColumn: isCompleted ? 'auto' : '1 / -1' // the current project spans the grid
   }
 
   // JSX if statement: pick the badge in plain JavaScript before the return.
   let statusBadge
   if (isCompleted) {
-    statusBadge = <span style={{ color: 'green', fontWeight: 'bold' }}>✓ Completed</span>
+    statusBadge = <span className="badge badge-done">Completed</span>
   } else {
-    statusBadge = <span style={{ color: '#b36b00', fontWeight: 'bold' }}>⏳ Ongoing APC Project</span>
+    statusBadge = <span className="badge badge-current">In progress</span>
   }
 
   return (
-    <div style={cardStyle}>
-      <h3>{title}</h3>
-      <p><small>Subject: {course}</small></p>
-      <p>Tech: {techStack.join(', ')}</p>
-      <div style={{ margin: '10px 0' }}>{statusBadge}</div>
+    <article style={cardStyle}>
+      <div className="card-body">
+        <div className="card-top">
+          <span className="card-course">{course}</span>
+          {statusBadge}
+        </div>
+        <h3>{title}</h3>
+        <p>{summary}</p>
+        <ul className="chips" aria-label="Tech stack">
+          {techStack.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
 
-      {/* React event: tell the parent which card was clicked */}
-      <button onClick={() => onSelect(title)}>View Details</button>
-    </div>
+        {/* React event: tell the parent which card was clicked */}
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={() => onSelect(title)}
+          aria-label={`View details for ${title}`}
+        >
+          View details
+        </button>
+      </div>
+    </article>
   )
 }
 

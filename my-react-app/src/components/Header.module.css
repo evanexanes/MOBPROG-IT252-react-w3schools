@@ -1,6 +1,7 @@
 /*
 Program name: Header.module.css
-Description: Scoped (CSS Modules) styles for the navigation bar.
+Description: Scoped (CSS Modules) styles for the navigation bar: the name, the page links
+   with a marked current page and the theme button.
 Author: Exanes, Evan Prens
 Date Compiled: 12/03/2026
 ======================================================================
@@ -8,24 +9,62 @@ Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 1 navbar styles       EPPE
+12/03/2026     Restyled in APC blue and gold    EPPE
 ======================================================================
 */
 
-
-/* Navigation bar: name on the left, links and buttons on the right. */
+/* Navigation bar: name on the left, links and the theme button on the right. */
 .navbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background: #1a1a1a;
-  color: white;
+  gap: 0.5rem 1.5rem;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
 }
 
-/* Phones: stack the name above the links. */
+.brand {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Page links: 44px high, current page marked by a thick underline and bold text. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--hover-tint);
+}
+
+.active {
+  border-bottom-color: var(--link);
+  font-weight: 700;
+}
+
+/* Phones: the name and the theme button share the first row, the links get the second. */
 @media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-    gap: 0.5rem;
+  .links {
+    order: 3;
+    width: 100%;
   }
 }

@@ -1,7 +1,7 @@
 /*
 Program name: Modal.jsx
 Description: Popup with a project's details, drawn outside the app's root through a React
-   portal into #modal-root.
+   portal into #modal-root. Closes with the button, Escape or a click on the dark area.
 Author: Exanes, Evan Prens
 Date Compiled: 12/03/2026
 ======================================================================
@@ -9,28 +9,58 @@ Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 5 portal code         EPPE
+12/03/2026     Added Escape key and focus       EPPE
 ======================================================================
 */
 
-
-import React from 'react'
+import React, { useContext, useEffect, useRef } from 'react'
 import ReactDOM from 'react-dom'
+import { ThemeContext } from '../context/ThemeContext'
 
 // Popup for one project. createPortal draws it into #modal-root in index.html.
-const Modal = ({ isOpen, onClose, projectTitle }) => {
+const Modal = ({ isOpen, onClose, project }) => {
+  // The popup sits outside the app, so it reads the theme from context itself.
+  const { state } = useContext(ThemeContext)
+  const closeRef = useRef(null)
+
+  // While open: focus the Close button, close on Escape, give focus back afterwards.
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const opener = document.activeElement
+    closeRef.current.focus()
+
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      // The popup has one control, so Tab keeps focus on it.
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        closeRef.current.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKey)
+
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      if (opener && opener.focus) opener.focus()
+    }
+  }, [isOpen, onClose])
+
   // Conditional rendering: nothing at all when the popup is closed.
-  if (!isOpen) return null
+  if (!isOpen || !project) return null
 
   return ReactDOM.createPortal(
-    <div style={{
-      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex',
-      justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '1rem'
-    }}>
-      <div style={{ background: 'white', color: '#121212', padding: '2rem', borderRadius: '8px', maxWidth: '400px' }}>
-        <h2>{projectTitle}</h2>
-        <p>Built during my 2nd year at Asia Pacific College.</p>
-        <button onClick={onClose} style={{ marginTop: '1rem' }}>Close</button>
+    <div
+      className="modal-backdrop"
+      data-theme={state.darkMode ? 'dark' : 'light'}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+    >
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title">{project.title}</h2>
+        <p>Subject: {project.course}. Built with {project.techStack.join(', ')}.</p>
+        <p>{project.summary}</p>
+        <button type="button" ref={closeRef} className="btn btn-primary" onClick={onClose}>
+          Close
+        </button>
       </div>
     </div>,
     document.getElementById('modal-root')

@@ -1,7 +1,7 @@
 /*
 Program name: variables.scss
-Description: Sass variables for the APC blue and gold colours, the mobile breakpoint and
-   the APC banner style.
+Description: Sass variables for the APC blue and gold colours, the mobile breakpoint, the
+   colour tokens of the light and dark themes and the APC banner style.
 Author: Exanes, Evan Prens
 Date Compiled: 12/03/2026
 ======================================================================
@@ -9,26 +9,86 @@ Date           Description                      Programmer name
 ======================================================================
 12/03/2026     Initial Implementation           EPPE
 12/03/2026     Added Step 1 Sass styles         EPPE
+12/03/2026     Added theme colour tokens        EPPE
 ======================================================================
 */
-
 
 // APC signature colours and the width where the layout switches to mobile.
 $apc-blue: #003366;
 $apc-gold: #f2a900;
+$ink: #0b1b2e;
 $mobile-breakpoint: 768px;
+
+// Colours and fonts that do not change with the theme.
+:root {
+  --apc-blue: #{$apc-blue};
+  --apc-gold: #{$apc-gold};
+  --ink: #{$ink};
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+}
+
+// One map per theme. Every token becomes a CSS variable named after its key.
+$themes: (
+  light: (
+    bg: #f3f6fa,
+    surface: #ffffff,
+    surface-current: #fff3d1,
+    text: #0b1b2e,
+    muted: #475a70,
+    border: #cbd5e1,
+    field-border: #5b6f86,
+    link: #003366,
+    ring: #003366,
+    hover-tint: #e6edf6,
+    btn-bg: #003366,
+    btn-fg: #ffffff,
+    btn-hover: #00264d,
+    badge-done-bg: #e3ecf7,
+    badge-done-fg: #003366,
+  ),
+  dark: (
+    bg: #0b1b2e,
+    surface: #12273f,
+    surface-current: #1c3453,
+    text: #eaf0f7,
+    muted: #a9b8ca,
+    border: #2a4566,
+    field-border: #8da3bd,
+    link: #f2a900,
+    ring: #f2a900,
+    hover-tint: #1b3452,
+    btn-bg: #f2a900,
+    btn-fg: #0b1b2e,
+    btn-hover: #ffc83a,
+    badge-done-bg: #23405f,
+    badge-done-fg: #d6e5f7,
+  ),
+);
+
+// The attribute sits on the app and on the modal, because the modal is drawn outside the app.
+@each $name, $tokens in $themes {
+  [data-theme='#{$name}'] {
+    color-scheme: $name;
+    @each $key, $value in $tokens {
+      --#{$key}: #{$value};
+    }
+  }
+}
 
 // Top banner in APC blue with gold text.
 .apc-banner {
   background-color: $apc-blue;
   color: $apc-gold;
-  padding: 1rem;
+  padding: 0.6rem 1rem;
   text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 // On phones the banner text gets a little smaller so it fits on one or two lines.
 @media (max-width: $mobile-breakpoint) {
   .apc-banner {
-    font-size: 0.9rem;
+    font-size: 0.875rem;
   }
 }
